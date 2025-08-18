@@ -16,6 +16,7 @@ export const documentKindEnum = pgEnum('document_kind', ['policy', 'certificate'
 export const documentSourceEnum = pgEnum('document_source', ['owner_upload', 'supplier_verified', 'developer_pack']);
 export const propertyTypeEnum = pgEnum('property_type', ['residential', 'commercial', 'industrial', 'retail']);
 export const auditActionEnum = pgEnum('audit_action', ['create', 'update', 'delete', 'upload', 'verify', 'analyze']);
+export const userTypeEnum = pgEnum('user_type', ['property_manager', 'homeowner', 'investor', 'contractor', 'developer', 'insurance_agent']);
 
 // Organizations
 export const organizations = pgTable("organizations", {
@@ -23,6 +24,7 @@ export const organizations = pgTable("organizations", {
   name: text("name").notNull(),
   slug: varchar("slug", { length: 100 }).notNull().unique(),
   billing_email: text("billing_email"),
+  settings: jsonb("settings").default('{}').notNull(),
   created_at: timestamp("created_at").defaultNow().notNull(),
   updated_at: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -34,7 +36,12 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   email: text("email").notNull().unique(),
   password: text("password").notNull(),
+  first_name: text("first_name").notNull(),
+  last_name: text("last_name").notNull(),
+  user_type: userTypeEnum("user_type").notNull(),
   role: text("role").default("user").notNull(),
+  company: text("company"),
+  phone_number: text("phone_number"),
   created_at: timestamp("created_at").defaultNow().notNull(),
   updated_at: timestamp("updated_at").defaultNow().notNull(),
 });

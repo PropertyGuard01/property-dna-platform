@@ -13,9 +13,11 @@ import Vendors from "@/pages/vendors";
 import Maintenance from "@/pages/maintenance";
 import Reports from "@/pages/reports";
 import LoginPage from "@/pages/login";
+import SignupPage from "@/pages/signup";
+import LandingPage from "@/pages/marketing/landing";
 import AppLayout from "@/components/layout/app-layout";
 
-function AuthenticatedRouter() {
+function AppRouter() {
   const { user, isLoading } = useAuth();
   
   if (isLoading) {
@@ -24,24 +26,61 @@ function AuthenticatedRouter() {
     </div>;
   }
   
-  if (!user) {
-    return <LoginPage />;
-  }
-  
   return (
-    <AppLayout>
-      <Switch>
-        <Route path="/" component={Dashboard} />
-        <Route path="/dashboard" component={Dashboard} />
-        <Route path="/properties" component={Properties} />
-        <Route path="/vault" component={Vault} />
-        <Route path="/policies" component={Policies} />
-        <Route path="/vendors" component={Vendors} />
-        <Route path="/maintenance" component={Maintenance} />
-        <Route path="/reports" component={Reports} />
-        <Route component={NotFound} />
-      </Switch>
-    </AppLayout>
+    <Switch>
+      {/* Public marketing pages */}
+      <Route path="/" component={LandingPage} />
+      <Route path="/signup" component={SignupPage} />
+      <Route path="/login">
+        {user ? <Dashboard /> : <LoginPage />}
+      </Route>
+      
+      {/* Protected application routes */}
+      <Route path="/app">
+        {user ? (
+          <AppLayout>
+            <Switch>
+              <Route path="/app" component={Dashboard} />
+              <Route path="/app/dashboard" component={Dashboard} />
+              <Route path="/app/properties" component={Properties} />
+              <Route path="/app/vault" component={Vault} />
+              <Route path="/app/policies" component={Policies} />
+              <Route path="/app/vendors" component={Vendors} />
+              <Route path="/app/maintenance" component={Maintenance} />
+              <Route path="/app/reports" component={Reports} />
+              <Route component={NotFound} />
+            </Switch>
+          </AppLayout>
+        ) : (
+          <LoginPage />
+        )}
+      </Route>
+      
+      {/* Legacy dashboard routes - redirect to /app */}
+      <Route path="/dashboard">
+        {user ? <Dashboard /> : <LoginPage />}
+      </Route>
+      <Route path="/properties">
+        {user ? <Properties /> : <LoginPage />}
+      </Route>
+      <Route path="/vault">
+        {user ? <Vault /> : <LoginPage />}
+      </Route>
+      <Route path="/policies">
+        {user ? <Policies /> : <LoginPage />}
+      </Route>
+      <Route path="/vendors">
+        {user ? <Vendors /> : <LoginPage />}
+      </Route>
+      <Route path="/maintenance">
+        {user ? <Maintenance /> : <LoginPage />}
+      </Route>
+      <Route path="/reports">
+        {user ? <Reports /> : <LoginPage />}
+      </Route>
+      
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
@@ -51,7 +90,7 @@ function App() {
       <TooltipProvider>
         <AuthProvider>
           <Toaster />
-          <AuthenticatedRouter />
+          <AppRouter />
         </AuthProvider>
       </TooltipProvider>
     </QueryClientProvider>

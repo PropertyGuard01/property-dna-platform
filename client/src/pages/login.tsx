@@ -26,7 +26,7 @@ export default function LoginPage() {
         title: "Welcome back!",
         description: "Successfully logged in to Property DNA.",
       });
-      navigate("/dashboard");
+      navigate("/app/dashboard");
     } catch (error: any) {
       toast({
         title: "Login failed",

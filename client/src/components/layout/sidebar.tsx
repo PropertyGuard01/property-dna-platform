@@ -3,13 +3,13 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: Home },
-  { name: "Properties", href: "/properties", icon: Building2 },
-  { name: "Document Vault", href: "/vault", icon: FolderOpen },
-  { name: "Policy Analysis", href: "/policies", icon: Shield },
-  { name: "Vendors", href: "/vendors", icon: Users },
-  { name: "Maintenance", href: "/maintenance", icon: Wrench },
-  { name: "Reports", href: "/reports", icon: FileText },
+  { name: "Dashboard", href: "/app/dashboard", icon: Home },
+  { name: "Properties", href: "/app/properties", icon: Building2 },
+  { name: "Document Vault", href: "/app/vault", icon: FolderOpen },
+  { name: "Policy Analysis", href: "/app/policies", icon: Shield },
+  { name: "Vendors", href: "/app/vendors", icon: Users },
+  { name: "Maintenance", href: "/app/maintenance", icon: Wrench },
+  { name: "Reports", href: "/app/reports", icon: FileText },
 ];
 
 export default function Sidebar() {
@@ -34,7 +34,7 @@ export default function Sidebar() {
       <nav className="flex-1 p-4 space-y-2">
         {navigation.map((item) => {
           const Icon = item.icon;
-          const isActive = location === item.href || (item.href === "/dashboard" && location === "/");
+          const isActive = location === item.href || (item.href === "/app/dashboard" && (location === "/app" || location === "/app/dashboard"));
           
           return (
             <Link 

@@ -43,7 +43,83 @@ const orgContextMiddleware = async (req: any, res: any, next: any) => {
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth routes
+  // Auth routes (public)
+  app.post("/api/auth/signup", async (req, res) => {
+    try {
+      const { 
+        firstName, 
+        lastName, 
+        email, 
+        password, 
+        userType, 
+        company,
+        phoneNumber 
+      } = req.body;
+
+      // Check if user already exists
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ error: 'User already exists with this email' });
+      }
+
+      // Hash password
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      // Create organization for the user
+      const orgName = company || `${firstName} ${lastName}'s Organization`;
+      const orgSlug = orgName.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+      
+      const organization = await storage.createOrganization({
+        name: orgName,
+        slug: `${orgSlug}-${crypto.randomBytes(4).toString('hex')}`,
+        billing_email: email,
+        settings: { user_type: userType }
+      });
+
+      // Create user
+      const user = await storage.createUser({
+        org_id: organization.id,
+        username: email, // Use email as username for simplicity
+        email,
+        password: hashedPassword,
+        first_name: firstName,
+        last_name: lastName,
+        user_type: userType,
+        role: 'admin', // First user in org is admin
+        company: company || null,
+        phone_number: phoneNumber || null
+      });
+
+      // Generate token
+      const token = jwt.sign(
+        { userId: user.id, orgId: user.org_id },
+        JWT_SECRET,
+        { expiresIn: '7d' }
+      );
+
+      res.status(201).json({
+        token,
+        user: {
+          id: user.id,
+          username: user.username,
+          email: user.email,
+          firstName: user.first_name,
+          lastName: user.last_name,
+          userType: user.user_type,
+          role: user.role,
+        },
+        organization: {
+          id: organization.id,
+          name: organization.name,
+          slug: organization.slug
+        }
+      });
+    } catch (error) {
+      console.error('Signup error:', error);
+      res.status(500).json({ error: 'Failed to create account' });
+    }
+  });
+
   app.post("/api/auth/login", async (req, res) => {
     try {
       const { email, password } = req.body;
@@ -72,6 +148,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           id: user.id,
           username: user.username,
           email: user.email,
+          firstName: user.first_name,
+          lastName: user.last_name,
+          userType: user.user_type,
           role: user.role,
         },
         organization: org,
