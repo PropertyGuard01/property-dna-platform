@@ -2,7 +2,16 @@
 
 ## Overview
 
-Property DNA is a multi-tenant property management platform that combines document storage, policy analysis, and vendor management. The application enables property owners to upload and organize documents, analyze insurance policies using AI, manage vendor relationships, and generate comprehensive reports. The platform is built with a focus on security, auditability, and scalability from day one.
+Property DNA is a comprehensive multi-tenant platform that creates unique digital identities for properties in South Africa. Each property receives a permanent DNA code (like DNA-ERF-7841-CT-2024) that travels with the property throughout its lifetime, documenting everything related to it. The platform addresses three critical needs: preventing insurance claim rejections through AI compliance checking, protecting against expropriation through secure off-site documentation, and connecting property owners with verified service providers.
+
+## Core Concept
+
+**Digital Property Identity**: Every property gets a unique, permanent identifier that cannot be duplicated. This DNA code serves as the property's digital identity throughout ownership transfers, maintaining complete documentation history, compliance records, and service provider connections.
+
+**Revenue Model**: 
+- Basic homeowner plans (R99/month) for single properties
+- Premium plans for property managers (R299/month), investors (R199/month), and developers (R499/month)  
+- Primary revenue from service providers (R149/month) who connect directly to property DNA records to deliver warranties, service schedules, and maintenance information
 
 ## User Preferences
 
