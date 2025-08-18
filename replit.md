@@ -1,0 +1,78 @@
+# Property DNA Platform
+
+## Overview
+
+Property DNA is a multi-tenant property management platform that combines document storage, policy analysis, and vendor management. The application enables property owners to upload and organize documents, analyze insurance policies using AI, manage vendor relationships, and generate comprehensive reports. The platform is built with a focus on security, auditability, and scalability from day one.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+The frontend is built as a React single-page application using TypeScript and modern React patterns:
+
+- **Framework**: React 18 with TypeScript and Vite for development tooling
+- **UI Components**: Radix UI primitives with shadcn/ui component library for consistent design
+- **Styling**: Tailwind CSS with CSS variables for theming and responsive design
+- **State Management**: TanStack Query for server state management and caching
+- **Routing**: Wouter for lightweight client-side routing
+- **Forms**: React Hook Form with Zod validation for type-safe form handling
+
+### Backend Architecture
+The backend follows a REST API pattern with Express.js and Node.js:
+
+- **Runtime**: Node.js with TypeScript and ESM modules
+- **Framework**: Express.js for API routes and middleware
+- **Database ORM**: Drizzle ORM for type-safe database operations
+- **Authentication**: JWT-based authentication with bcrypt for password hashing
+- **File Uploads**: Uppy integration for direct-to-cloud storage uploads
+
+### Database Design
+PostgreSQL database with multi-tenancy enforced through Row-Level Security (RLS):
+
+- **Multi-tenancy**: Every table includes an `org_id` column for organization isolation
+- **Core Entities**: Organizations, Users, Properties, Documents, Policies, Vendors, Maintenance Items
+- **Audit Trail**: Comprehensive audit logging for all CRUD operations
+- **Document Tracking**: SHA-256 hashing and provenance tracking for all uploaded files
+
+### Security Architecture
+Multi-layered security approach with several key principles:
+
+- **Row-Level Security**: Database-level tenant isolation using PostgreSQL RLS policies
+- **Authentication**: JWT tokens with role-based access control
+- **File Security**: Signed upload URLs for direct-to-storage uploads with ACL policies
+- **Audit Logging**: Append-only audit trail for all system actions
+- **Data Integrity**: SHA-256 verification for all document uploads
+
+### AI Integration
+OpenAI GPT-4o integration for intelligent policy analysis:
+
+- **Document Analysis**: Automated extraction of policy details, coverage amounts, and key dates
+- **Finding Classification**: Categorization of policy findings into evidence, exclusions, maintenance requirements, and endorsements
+- **Risk Assessment**: Severity scoring and confidence levels for identified issues
+
+## External Dependencies
+
+### Cloud Services
+- **Neon Database**: PostgreSQL database hosting with serverless scaling
+- **Google Cloud Storage**: Object storage for document files with ACL-based access control
+- **OpenAI API**: GPT-4o model for document analysis and policy intelligence
+
+### Core Libraries
+- **Database**: Drizzle ORM with Neon serverless driver for PostgreSQL connectivity
+- **Authentication**: JSON Web Tokens (jsonwebtoken) with bcrypt for secure password handling
+- **File Upload**: Uppy dashboard and AWS S3 integration for seamless file management
+- **UI Framework**: Radix UI primitives with Tailwind CSS for accessible, responsive design
+
+### Development Tools
+- **Build System**: Vite for fast development and optimized production builds
+- **Type Safety**: TypeScript with strict configuration across frontend and backend
+- **Code Quality**: ESLint and Prettier for consistent code formatting
+- **Schema Validation**: Zod for runtime type validation and form schemas
+
+### Monitoring and Development
+- **Error Tracking**: Replit error overlay integration for development debugging
+- **Performance**: TanStack Query for optimized data fetching and caching
+- **Development**: Hot module replacement and fast refresh for rapid iteration
