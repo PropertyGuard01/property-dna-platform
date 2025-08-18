@@ -18,7 +18,7 @@ export default function Dashboard() {
         <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6 mb-8 border border-blue-200">
           <h2 className="text-xl font-semibold text-gray-900 mb-2">Welcome to Your Property DNA Dashboard</h2>
           <p className="text-gray-600 mb-4">
-            Each property gets a unique DNA code that travels with it forever. Upload your documents, get AI compliance checking, and access professional-level property intelligence.
+            Each property gets a unique DNA code that travels with it forever. Upload your documents, get AI compliance checking, and access professional-level property intelligence. Know your rights, protect your investment.
           </p>
           <div className="flex flex-wrap gap-4">
             <div className="bg-white px-4 py-2 rounded-lg border">
@@ -27,7 +27,7 @@ export default function Dashboard() {
             </div>
             <div className="bg-white px-4 py-2 rounded-lg border">
               <span className="text-sm font-medium text-gray-900">Premium R99/year:</span>
-              <span className="text-sm text-gray-600 ml-2">Maintenance alerts, supplier access</span>
+              <span className="text-sm text-gray-600 ml-2">Maintenance alerts, professional access</span>
             </div>
           </div>
         </div>

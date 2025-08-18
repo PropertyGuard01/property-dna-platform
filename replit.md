@@ -11,9 +11,9 @@ Property DNA is a comprehensive multi-tenant platform that creates unique digita
 **Revenue Model**: 
 - **Homeowner-Centric Approach**: Free tier for single property with basic AI analysis and document storage
 - **Premium Homeowner Access**: R99/year for maintenance reminders, supplier database access, and advanced features
-- **Developer Funding**: Developers pay to create property DNA files and fund homeowner access during construction/sale
+- **Developer Revenue**: Developers pay to create property DNA files and access bulk documentation tools
 - **Supplier Revenue**: Contractors and suppliers pay subscription fees to upload warranties and connect with property owners
-- **Key Insight**: Developers and suppliers fund the ecosystem so homeowners get maximum benefit at minimal cost
+- **Key Strategy**: Marketing focuses entirely on homeowner benefits - clients will naturally demand developers and suppliers join the platform
 
 ## User Preferences
 

@@ -47,27 +47,27 @@ const features = [
 const userTypes = [
   {
     title: "Home Owners",
-    description: "Your property portfolio with complete DNA files. Free tier for basic protection, minimal cost for premium features.",
+    description: "Your complete property portfolio with AI-powered insights. Know your rights, protect your investment, and access professional services.",
     icon: Shield,
     color: "bg-green-500",
     pricing: "Free + R99/year premium",
-    features: ["Single Property (Free)", "AI Insurance Guidance", "Document Storage", "Premium: Maintenance Alerts & Supplier Access"]
+    features: ["Single Property (Free)", "AI Insurance Guidance", "Document Storage", "Premium: Maintenance Alerts & Service Access"]
   },
   {
     title: "Property Developers",
-    description: "Create property DNA files during construction. All your contractors and suppliers upload directly to each unit's record.",
+    description: "Create comprehensive property documentation packages. Streamline handovers and deliver complete property DNA files to buyers.",
     icon: Building2,
     color: "bg-blue-500",
-    pricing: "Funds homeowner access",
-    features: ["Bulk Property Creation", "Contractor Integration", "Buyer Transfer Tools", "Complete Documentation Packages"]
+    pricing: "Professional plans available",
+    features: ["Bulk Property Creation", "Contractor Coordination", "Buyer Transfer Tools", "Complete Documentation Packages"]
   },
   {
     title: "Contractors & Suppliers",
-    description: "Upload COCs, warranties, and service docs directly to property DNA files. Connect with property owners for ongoing work.",
+    description: "Connect directly with property owners. Upload warranties and service documentation to build lasting client relationships.",
     icon: Users,
     color: "bg-orange-500",
-    pricing: "Subscription required",
-    features: ["Direct Property Upload", "Warranty Management", "Service Reminders", "Professional Directory Listing"]
+    pricing: "Professional subscriptions",
+    features: ["Direct Client Access", "Warranty Management", "Service Scheduling", "Professional Directory Listing"]
   }
 ];
 
@@ -140,7 +140,7 @@ export default function LandingPage() {
           </h1>
           <p className="text-xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
             <strong>Know exactly what's claimable, what's required, and how to proceed.</strong> Your property's complete documentation, 
-            compliance status, and expert AI guidance - all in one place. Developers build it, suppliers maintain it, you benefit from it.
+            compliance status, and expert AI guidance - all in one place. Never lose another insurance claim to missing paperwork.
           </p>
           
           {/* DNA Code Demo */}
@@ -169,8 +169,8 @@ export default function LandingPage() {
             </div>
             <div className="bg-purple-50 p-6 rounded-lg border border-purple-200">
               <Users className="w-8 h-8 text-purple-600 mx-auto mb-3" />
-              <h3 className="font-semibold text-gray-900 mb-2">Developer Funded</h3>
-              <p className="text-sm text-gray-600">Developers and suppliers fund your access - you get premium protection at minimal cost</p>
+              <h3 className="font-semibold text-gray-900 mb-2">Professional Network</h3>
+              <p className="text-sm text-gray-600">Access verified contractors and suppliers who upload warranties directly to your property</p>
             </div>
           </div>
           
@@ -191,7 +191,7 @@ export default function LandingPage() {
               </Button>
             </Link>
           </div>
-          <p className="text-sm text-gray-500 mt-4">Free tier available for homeowners • Developer and supplier funded access</p>
+          <p className="text-sm text-gray-500 mt-4">Free tier available • Premium features from R99/year</p>
         </div>
       </section>
 
@@ -235,7 +235,7 @@ export default function LandingPage() {
               Empowering Property Owners with Professional-Level Intelligence
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Get instant answers to complex property questions. Know your insurance rights, understand compliance requirements, and access professional databases - all funded by developers and suppliers.
+              Get instant answers to complex property questions. Know your insurance rights, understand compliance requirements, and access professional databases - everything you need to protect your investment.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -263,7 +263,7 @@ export default function LandingPage() {
               Three Portals, One Ecosystem
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Separate login portals for each user type. Developers fund the system, suppliers contribute content, homeowners benefit from everything.
+              Separate portals designed for each user type. Property owners get complete control and transparency, while professionals can contribute documentation and connect with clients.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -367,79 +367,71 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Developer Flow Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
+      {/* Call to Action for Property Owners */}
+      <section className="py-20 px-4 bg-gradient-to-r from-green-500 to-blue-600 text-white">
+        <div className="container mx-auto text-center">
+          <div className="mb-16">
             <h2 className="text-4xl font-bold mb-4">
-              Developers: Build Complete Property DNA Files
+              Property Owners: Demand Better Documentation
             </h2>
             <p className="text-xl max-w-3xl mx-auto">
-              Create property DNA files during construction. Your architects, contractors, and suppliers upload directly. Transfer complete documentation to buyers upon sale.
+              When buying property, insist your developer provides a complete Property DNA file. When hiring contractors, require they upload warranties directly to your property record.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 className="text-2xl font-bold mb-6">The Developer Advantage:</h3>
+          <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+            <div className="text-left">
+              <h3 className="text-2xl font-bold mb-6">What to Demand from Your Developer:</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>
-                    <strong>Streamlined Documentation</strong> - All contractors upload directly to each unit's DNA file
-                  </div>
+                  <div>Complete Property DNA file with all approved plans and COCs</div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>
-                    <strong>Premium Sale Value</strong> - Transfer complete, verified documentation packages to buyers
-                  </div>
+                  <div>All contractor warranties uploaded to your property record</div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>
-                    <strong>Reduced Liability</strong> - Complete audit trails and proper handover documentation
-                  </div>
+                  <div>NHBRC certificates and SANS compliance documentation</div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>
-                    <strong>Contractor Management</strong> - All your suppliers contribute to the same system
-                  </div>
+                  <div>Complete handover with access to your Property DNA dashboard</div>
                 </div>
               </div>
             </div>
             
-            <div className="bg-white/10 p-8 rounded-lg backdrop-blur-sm">
-              <h4 className="text-xl font-semibold mb-4">How It Works</h4>
-              <div className="space-y-4 text-white/90">
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center font-bold">1</div>
-                  <div>Create DNA files for each property unit</div>
+            <div className="text-left">
+              <h3 className="text-2xl font-bold mb-6">What to Require from Contractors:</h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
+                  <div>Direct upload of warranties to your Property DNA file</div>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center font-bold">2</div>
-                  <div>Architects upload approved plans</div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
+                  <div>Service schedules and maintenance reminders in your system</div>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center font-bold">3</div>
-                  <div>Contractors add COCs and warranties</div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
+                  <div>Professional verification and compliance certificates</div>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center font-bold">4</div>
-                  <div>Transfer complete file to buyer</div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
+                  <div>Direct contact for future warranty claims and service</div>
                 </div>
-              </div>
-              <div className="mt-6 pt-6 border-t border-white/20">
-                <div className="text-2xl font-bold mb-2">Developer Portal</div>
-                <p className="text-white/80 mb-4">Create premium property packages</p>
-                <Link href="/signup">
-                  <Button className="w-full bg-white text-blue-600 hover:bg-gray-100">
-                    Start Building Property DNA Files
-                  </Button>
-                </Link>
               </div>
             </div>
+          </div>
+          
+          <div className="mt-12">
+            <Link href="/signup?type=homeowner">
+              <Button size="lg" className="px-8 bg-white text-green-600 hover:bg-gray-100 mr-4">
+                Start Your Property DNA Now
+              </Button>
+            </Link>
+            <p className="text-white/80 mt-4">Empower yourself with professional-level property intelligence</p>
           </div>
         </div>
       </section>
