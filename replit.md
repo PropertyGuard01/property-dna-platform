@@ -9,9 +9,11 @@ Property DNA is a comprehensive multi-tenant platform that creates unique digita
 **Digital Property Identity**: Every property gets a unique, permanent identifier that cannot be duplicated. This DNA code serves as the property's digital identity throughout ownership transfers, maintaining complete documentation history, compliance records, and service provider connections.
 
 **Revenue Model**: 
-- Basic homeowner plans (R99/month) for single properties
-- Premium plans for property managers (R299/month), investors (R199/month), and developers (R499/month)  
-- Primary revenue from service providers (R149/month) who connect directly to property DNA records to deliver warranties, service schedules, and maintenance information
+- **Homeowner-Centric Approach**: Free tier for single property with basic AI analysis and document storage
+- **Premium Homeowner Access**: R99/year for maintenance reminders, supplier database access, and advanced features
+- **Developer Funding**: Developers pay to create property DNA files and fund homeowner access during construction/sale
+- **Supplier Revenue**: Contractors and suppliers pay subscription fees to upload warranties and connect with property owners
+- **Key Insight**: Developers and suppliers fund the ecosystem so homeowners get maximum benefit at minimal cost
 
 ## User Preferences
 
