@@ -512,15 +512,12 @@ export default function LandingPage() {
           <p className="text-xl mb-8 max-w-3xl mx-auto">
             Every day without proper documentation puts your property at risk. Join 2,000+ South African property owners who've protected their investments with Property DNA.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex justify-center items-center">
             <Link href="/signup">
               <Button size="lg" className="px-8 bg-white text-red-600 hover:bg-gray-100">
                 Protect My Property Now <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="px-8 border-white text-white hover:bg-white/10">
-              Schedule Demo
-            </Button>
           </div>
           <div className="flex items-center justify-center mt-8 space-x-8 text-sm text-gray-500">
             <div className="flex items-center">
