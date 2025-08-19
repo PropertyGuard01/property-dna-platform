@@ -26,9 +26,9 @@ const features = [
   },
   {
     icon: Eye,
-    title: "Maintenance Intelligence",
-    description: "Get automatic reminders for warranty expirations, required maintenance, and compliance renewals. Never miss a critical deadline again.",
-    highlight: "Stay ahead of issues"
+    title: "Undisputed Ownership Protection",
+    description: "Comprehensive document trail with tamper-proof verification. Defend against expropriation without compensation with complete ownership history and legal documentation.",
+    highlight: "Expropriation protection"
   },
   {
     icon: Users,
@@ -147,11 +147,11 @@ export default function LandingPage() {
           <div className="bg-white rounded-lg border-2 border-blue-200 p-8 mb-8 max-w-2xl mx-auto">
             <h3 className="text-2xl font-semibold text-gray-900 mb-4 text-center">Your Property's Unique DNA Code</h3>
             <div className="bg-gray-50 rounded-lg p-6 font-mono text-center">
-              <div className="text-3xl font-bold text-blue-600 mb-2">DNA-ERF-7841-CT-2024</div>
+              <div className="text-3xl font-bold text-blue-600 mb-2">DNA-7841-CT</div>
               <div className="text-sm text-gray-600">123 Main Street, Cape Town</div>
             </div>
             <p className="text-center text-gray-600 mt-4">
-              One property, one permanent identifier, one complete history
+              Simple to remember, like a number plate - one property, one permanent identifier
             </p>
           </div>
           
@@ -374,52 +374,86 @@ export default function LandingPage() {
             <h2 className="text-4xl font-bold mb-4">
               Property Owners: Demand Better Documentation
             </h2>
-            <p className="text-xl max-w-3xl mx-auto">
-              When buying property, insist your developer provides a complete Property DNA file. When hiring contractors, require they upload warranties directly to your property record.
+            <p className="text-xl max-w-4xl mx-auto mb-8">
+              Understanding the SA building industry roles and what documentation you should expect from each professional.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-            <div className="text-left">
-              <h3 className="text-2xl font-bold mb-6">What to Demand from Your Developer:</h3>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>Complete Property DNA file with all approved plans and COCs</div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto text-left">
+            {/* Buying from Developer */}
+            <div className="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+              <h3 className="text-xl font-bold mb-4">📍 Buying from a Developer</h3>
+              <p className="text-white/90 mb-4 text-sm">
+                Developers purchase land, rezone, and build homes/apartments/clusters for sale.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Insist on complete Property DNA file</div>
                 </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>All contractor warranties uploaded to your property record</div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">All approved plans and municipal approvals</div>
                 </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>NHBRC certificates and SANS compliance documentation</div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Sub-contractor warranties and COCs</div>
                 </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>Complete handover with access to your Property DNA dashboard</div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">NHBRC certificates and compliance docs</div>
                 </div>
               </div>
             </div>
-            
-            <div className="text-left">
-              <h3 className="text-2xl font-bold mb-6">What to Require from Contractors:</h3>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>Direct upload of warranties to your Property DNA file</div>
+
+            {/* Using Main Builder/Contractor */}
+            <div className="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+              <h3 className="text-xl font-bold mb-4">🏗️ Using a Main Builder/Contractor</h3>
+              <p className="text-white/90 mb-4 text-sm">
+                You own the land and employ a contractor for a complete building package.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Register Property DNA file first</div>
                 </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>Service schedules and maintenance reminders in your system</div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Share access with main contractor</div>
                 </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>Professional verification and compliance certificates</div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Require all sub-contractors upload directly</div>
                 </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-                  <div>Direct contact for future warranty claims and service</div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Complete handover documentation</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Ongoing Services */}
+            <div className="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+              <h3 className="text-xl font-bold mb-4">🔧 Ongoing Services & Additions</h3>
+              <p className="text-white/90 mb-4 text-sm">
+                Electricians, plumbers, suppliers, and specialized contractors post-completion.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Require upload to existing Property DNA</div>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Warranties and service schedules</div>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">For additions: complete build documentation</div>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">Individual specialist contributions</div>
                 </div>
               </div>
             </div>
@@ -431,7 +465,7 @@ export default function LandingPage() {
                 Start Your Property DNA Now
               </Button>
             </Link>
-            <p className="text-white/80 mt-4">Empower yourself with professional-level property intelligence</p>
+            <p className="text-white/80 mt-4">Take control of your property documentation and demand professional accountability</p>
           </div>
         </div>
       </section>

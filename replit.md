@@ -2,7 +2,7 @@
 
 ## Overview
 
-Property DNA is a comprehensive multi-tenant platform that creates unique digital identities for properties in South Africa. Each property receives a permanent DNA code (like DNA-ERF-7841-CT-2024) that travels with the property throughout its lifetime, documenting everything related to it. The platform addresses three critical needs: preventing insurance claim rejections through AI compliance checking, protecting against expropriation through secure off-site documentation, and connecting property owners with verified service providers.
+Property DNA is a comprehensive multi-tenant platform that creates unique digital identities for properties in South Africa. Each property receives a permanent DNA code (like DNA-7841-CT, simple as a number plate) that travels with the property throughout its lifetime, documenting everything related to it. The platform addresses three critical needs: preventing insurance claim rejections through AI compliance checking, protecting against expropriation through secure off-site documentation, and connecting property owners with verified service providers.
 
 ## Core Concept
 
