@@ -4,7 +4,8 @@ class ApiClient {
 
   constructor() {
     this.baseUrl = import.meta.env.VITE_API_URL || '';
-    this.token = localStorage.getItem('auth_token');
+    // Don't initialize token from localStorage here as it may not be available yet
+    this.token = null;
   }
 
   setToken(token: string | null) {

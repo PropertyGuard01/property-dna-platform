@@ -42,8 +42,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const token = localStorage.getItem('auth_token');
     if (token) {
       api.setToken(token);
-      // In a real app, you might validate the token here
-      // For now, we'll assume it's valid
+      // You might validate the token here by calling an API endpoint
+      // For now, we'll set a basic user state
+      setUser({ id: 'current-user', username: 'user', email: 'user@example.com', role: 'user' });
     }
     setIsLoading(false);
   }, []);
