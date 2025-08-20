@@ -15,6 +15,8 @@ Property DNA is a comprehensive multi-tenant platform that creates unique digita
 - **Supplier Revenue**: Contractors and suppliers pay subscription fees to upload warranties and connect with property owners
 - **Key Strategy**: Marketing focuses entirely on homeowner benefits - clients will naturally demand developers and suppliers join the platform
 
+**Target Market Expansion**: Platform serves both new construction (developers create DNA files) and existing properties (homeowners create retrospective DNA files). Existing property owners represent significant market opportunity for documentation consolidation and future-proofing.
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
