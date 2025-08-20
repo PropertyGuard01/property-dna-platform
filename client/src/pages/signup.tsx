@@ -4,24 +4,41 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Building2, ArrowLeft, CheckCircle } from "lucide-react";
+import { Building2, ArrowLeft, User, Users, Home, TrendingUp, Hammer, Building, Shield, Wrench, Package } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { api } from "@/lib/api";
 
-const USER_TYPES = [
-  { value: "property_manager", label: "Property Manager", description: "Manage property portfolios and tenant relationships" },
-  { value: "homeowner", label: "Home Owner", description: "Manage your personal property documents and maintenance" },
-  { value: "investor", label: "Real Estate Investor", description: "Track investment properties and financial performance" },
-  { value: "contractor", label: "Contractor", description: "Access project documents and collaborate with property teams" },
-  { value: "developer", label: "Developer", description: "Build integrations with Property DNA APIs" },
-  { value: "insurance_agent", label: "Insurance Agent", description: "Review policies and provide coverage recommendations" }
+const ACCOUNT_CATEGORIES = [
+  {
+    type: "individual",
+    title: "Individual",
+    description: "Personal property ownership and investment",
+    icon: User,
+    options: [
+      { value: "homeowner", label: "Home Owner", description: "Manage your personal property documents and maintenance", icon: Home },
+      { value: "investor", label: "Real Estate Investor", description: "Track investment properties and financial performance", icon: TrendingUp }
+    ]
+  },
+  {
+    type: "company", 
+    title: "Company",
+    description: "Business and professional services",
+    icon: Users,
+    options: [
+      { value: "property_manager", label: "Property Manager", description: "Manage property portfolios and tenant relationships", icon: Building2 },
+      { value: "main_contractor", label: "Main Contractor", description: "Full building packages and project management", icon: Hammer },
+      { value: "developer", label: "Developer", description: "Land development and property construction", icon: Building },
+      { value: "insurance_agent", label: "Insurance Agent", description: "Property insurance and coverage recommendations", icon: Shield },
+      { value: "specialist_contractor", label: "Specialised Contractor", description: "Electrical, plumbing, and specialized services", icon: Wrench },
+      { value: "supplier", label: "Supplier", description: "Building materials and property supplies", icon: Package }
+    ]
+  }
 ];
 
 export default function SignupPage() {
   const [step, setStep] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [userType, setUserType] = useState("");
   const [formData, setFormData] = useState({
     firstName: "",
@@ -42,9 +59,14 @@ export default function SignupPage() {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  const handleCategorySelect = (categoryType: string) => {
+    setSelectedCategory(categoryType);
+    setStep(2);
+  };
+
   const handleUserTypeSelect = (type: string) => {
     setUserType(type);
-    setStep(2);
+    setStep(3);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -121,189 +143,223 @@ export default function SignupPage() {
 
         {step === 1 && (
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-6 text-center">What best describes you?</h2>
-            <div className="grid md:grid-cols-2 gap-4">
-              {USER_TYPES.map((type) => (
-                <Card 
-                  key={type.value} 
-                  className="cursor-pointer hover:shadow-lg transition-all hover:scale-105"
-                  onClick={() => handleUserTypeSelect(type.value)}
-                >
-                  <CardContent className="p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{type.label}</h3>
-                    <p className="text-sm text-gray-600">{type.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
+            <h2 className="text-xl font-semibold text-gray-900 mb-6 text-center">Choose your account type</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {ACCOUNT_CATEGORIES.map((category) => {
+                const IconComponent = category.icon;
+                return (
+                  <Card 
+                    key={category.type}
+                    className="cursor-pointer hover:shadow-lg transition-shadow border-2 hover:border-primary"
+                    onClick={() => handleCategorySelect(category.type)}
+                  >
+                    <CardContent className="p-6 text-center">
+                      <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <IconComponent className="w-8 h-8 text-primary" />
+                      </div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-2">{category.title}</h3>
+                      <p className="text-gray-600 text-sm">{category.description}</p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
           </div>
         )}
 
         {step === 2 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                <span>Create Your Account</span>
-                <Button 
-                  variant="ghost" 
-                  size="sm"
-                  onClick={() => setStep(1)}
-                >
-                  Change Type
-                </Button>
-              </CardTitle>
-              <CardDescription>
-                Account type: <strong>{USER_TYPES.find(t => t.value === userType)?.label}</strong>
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="firstName">First Name *</Label>
+          <div>
+            <Button 
+              variant="ghost" 
+              onClick={() => setStep(1)}
+              className="mb-4"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to account type
+            </Button>
+            
+            <h2 className="text-xl font-semibold text-gray-900 mb-6 text-center">
+              {selectedCategory === "individual" ? "Individual Account Types" : "Company Account Types"}
+            </h2>
+            
+            <div className="grid gap-4">
+              {ACCOUNT_CATEGORIES.find(cat => cat.type === selectedCategory)?.options.map((option) => {
+                const IconComponent = option.icon;
+                return (
+                  <Card 
+                    key={option.value}
+                    className="cursor-pointer hover:shadow-md transition-shadow border hover:border-primary"
+                    onClick={() => handleUserTypeSelect(option.value)}
+                  >
+                    <CardContent className="p-4 flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <IconComponent className="w-6 h-6 text-primary" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-gray-900">{option.label}</h3>
+                        <p className="text-gray-600 text-sm">{option.description}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div>
+            <Button 
+              variant="ghost" 
+              onClick={() => setStep(2)}
+              className="mb-4"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to user types
+            </Button>
+            
+            <Card>
+              <CardHeader>
+                <CardTitle>Complete Your Registration</CardTitle>
+                <CardDescription>
+                  You selected: {ACCOUNT_CATEGORIES.find(cat => cat.type === selectedCategory)?.options.find(opt => opt.value === userType)?.label}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="firstName">First Name</Label>
+                      <Input
+                        id="firstName"
+                        value={formData.firstName}
+                        onChange={(e) => handleInputChange("firstName", e.target.value)}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="lastName">Last Name</Label>
+                      <Input
+                        id="lastName"
+                        value={formData.lastName}
+                        onChange={(e) => handleInputChange("lastName", e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="email">Email</Label>
                     <Input
-                      id="firstName"
-                      value={formData.firstName}
-                      onChange={(e) => handleInputChange('firstName', e.target.value)}
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => handleInputChange("email", e.target.value)}
                       required
-                      disabled={isLoading}
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="lastName">Last Name *</Label>
+
+                  {selectedCategory === "company" && (
+                    <div>
+                      <Label htmlFor="company">Company Name</Label>
+                      <Input
+                        id="company"
+                        value={formData.company}
+                        onChange={(e) => handleInputChange("company", e.target.value)}
+                        required
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <Label htmlFor="phoneNumber">Phone Number</Label>
                     <Input
-                      id="lastName"
-                      value={formData.lastName}
-                      onChange={(e) => handleInputChange('lastName', e.target.value)}
-                      required
-                      disabled={isLoading}
+                      id="phoneNumber"
+                      type="tel"
+                      value={formData.phoneNumber}
+                      onChange={(e) => handleInputChange("phoneNumber", e.target.value)}
                     />
                   </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address *</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => handleInputChange('email', e.target.value)}
-                    required
-                    disabled={isLoading}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="company">Company/Organization</Label>
-                  <Input
-                    id="company"
-                    value={formData.company}
-                    onChange={(e) => handleInputChange('company', e.target.value)}
-                    disabled={isLoading}
-                    placeholder="Optional"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="phoneNumber">Phone Number</Label>
-                  <Input
-                    id="phoneNumber"
-                    type="tel"
-                    value={formData.phoneNumber}
-                    onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
-                    disabled={isLoading}
-                    placeholder="Optional"
-                  />
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="password">Password *</Label>
+                  
+                  <div>
+                    <Label htmlFor="password">Password</Label>
                     <Input
                       id="password"
                       type="password"
                       value={formData.password}
-                      onChange={(e) => handleInputChange('password', e.target.value)}
+                      onChange={(e) => handleInputChange("password", e.target.value)}
                       required
-                      disabled={isLoading}
-                      minLength={8}
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="confirmPassword">Confirm Password *</Label>
+                  
+                  <div>
+                    <Label htmlFor="confirmPassword">Confirm Password</Label>
                     <Input
                       id="confirmPassword"
                       type="password"
                       value={formData.confirmPassword}
-                      onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
+                      onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
                       required
-                      disabled={isLoading}
-                      minLength={8}
                     />
                   </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex items-start space-x-3">
-                    <Checkbox
-                      id="agreeToTerms"
-                      checked={formData.agreeToTerms}
-                      onCheckedChange={(checked) => handleInputChange('agreeToTerms', !!checked)}
-                      disabled={isLoading}
-                    />
-                    <label htmlFor="agreeToTerms" className="text-sm text-gray-700 cursor-pointer">
-                      I agree to the <a href="/terms" className="text-primary hover:underline">Terms of Service</a> and{' '}
-                      <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a> *
-                    </label>
+                  
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="agreeToTerms"
+                        checked={formData.agreeToTerms}
+                        onCheckedChange={(checked) => handleInputChange("agreeToTerms", checked as boolean)}
+                      />
+                      <Label htmlFor="agreeToTerms" className="text-sm">
+                        I agree to the <Link href="/terms" className="text-primary hover:underline">Terms of Service</Link>
+                      </Label>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="agreeToMarketing"
+                        checked={formData.agreeToMarketing}
+                        onCheckedChange={(checked) => handleInputChange("agreeToMarketing", checked as boolean)}
+                      />
+                      <Label htmlFor="agreeToMarketing" className="text-sm">
+                        I agree to receive marketing communications
+                      </Label>
+                    </div>
                   </div>
-
-                  <div className="flex items-start space-x-3">
-                    <Checkbox
-                      id="agreeToMarketing"
-                      checked={formData.agreeToMarketing}
-                      onCheckedChange={(checked) => handleInputChange('agreeToMarketing', !!checked)}
-                      disabled={isLoading}
-                    />
-                    <label htmlFor="agreeToMarketing" className="text-sm text-gray-700 cursor-pointer">
-                      I'd like to receive product updates and marketing emails
-                    </label>
-                  </div>
-                </div>
-
-                <Button 
-                  type="submit" 
-                  className="w-full" 
-                  disabled={isLoading}
-                  size="lg"
-                >
-                  {isLoading ? "Creating Account..." : "Create Account"}
-                </Button>
-
-                <div className="text-center text-sm text-gray-600">
-                  Already have an account?{' '}
-                  <Link href="/login" className="text-primary hover:underline">
-                    Sign in here
-                  </Link>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
+                  
+                  <Button 
+                    type="submit" 
+                    className="w-full"
+                    disabled={isLoading}
+                  >
+                    {isLoading ? "Creating Account..." : "Create Account"}
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+            
+            <div className="text-center mt-4">
+              <p className="text-sm text-gray-600">
+                Already have an account? <Link href="/login" className="text-primary hover:underline">Sign in</Link>
+              </p>
+            </div>
+          </div>
         )}
 
         {/* Benefits Footer */}
         <div className="mt-8 text-center">
           <div className="inline-flex items-center space-x-6 text-sm text-gray-600">
             <div className="flex items-center">
-              <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-              14-day free trial
+              <Building2 className="w-4 h-4 text-primary mr-2" />
+              Free property DNA setup
             </div>
             <div className="flex items-center">
-              <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-              No credit card required
+              <Shield className="w-4 h-4 text-primary mr-2" />
+              Document protection
             </div>
             <div className="flex items-center">
-              <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-              Cancel anytime
+              <User className="w-4 h-4 text-primary mr-2" />
+              Expert support
             </div>
           </div>
         </div>
