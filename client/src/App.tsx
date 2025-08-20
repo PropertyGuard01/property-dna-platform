@@ -14,6 +14,8 @@ import Maintenance from "@/pages/maintenance";
 import Reports from "@/pages/reports";
 import LoginPage from "@/pages/login";
 import SignupPage from "@/pages/signup";
+import PropertyForm from "@/pages/property-form";
+import PropertyDashboard from "@/pages/property-dashboard";
 import LandingPage from "@/pages/marketing/landing";
 import AppLayout from "@/components/layout/app-layout";
 
@@ -54,6 +56,14 @@ function AppRouter() {
         ) : (
           <LoginPage />
         )}
+      </Route>
+      
+      {/* Individual user property routes */}
+      <Route path="/properties/new">
+        {user ? <PropertyForm /> : <LoginPage />}
+      </Route>
+      <Route path="/properties/:id">
+        {user ? <PropertyDashboard /> : <LoginPage />}
       </Route>
       
       {/* Legacy dashboard routes - redirect to /app */}

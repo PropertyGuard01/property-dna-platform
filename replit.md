@@ -17,9 +17,22 @@ Property DNA is a comprehensive multi-tenant platform that creates unique digita
 
 **Target Market Expansion**: Platform serves both new construction (developers create DNA files) and existing properties (homeowners create retrospective DNA files). Existing property owners represent significant market opportunity for documentation consolidation and future-proofing.
 
+## User Experience Architecture
+
+**Modular User Types**: The system provides tailored experiences based on signup categories:
+- **Individual Users**: Home Owners & Real Estate Investors - Complete property management dashboard
+- **Company Users**: Professional tools marked "Coming Soon" for future development
+
+**Individual User Flow**:
+1. Properties Overview Dashboard - View all properties with demo property included
+2. Add New Property Form - ERF/Township/Municipality details with optional document uploads
+3. Individual Property Dashboard - Complete property management within each property DNA
+4. Modular architecture maintains separation between user types for focused development
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Never delete existing functionality unless directly instructed - only modify what is specifically requested.
 
 ## System Architecture
 

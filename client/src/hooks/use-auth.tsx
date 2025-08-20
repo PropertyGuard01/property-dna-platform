@@ -6,6 +6,8 @@ interface User {
   username: string;
   email: string;
   role: string;
+  userType?: string;
+  accountCategory?: string;
 }
 
 interface Organization {
@@ -43,8 +45,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (token) {
       api.setToken(token);
       // You might validate the token here by calling an API endpoint
-      // For now, we'll set a basic user state
-      setUser({ id: 'current-user', username: 'user', email: 'user@example.com', role: 'user' });
+      // For now, we'll set a basic user state with individual account as default
+      setUser({ 
+        id: 'current-user', 
+        username: 'user', 
+        email: 'user@example.com', 
+        role: 'user',
+        accountCategory: 'individual',
+        userType: 'homeowner'
+      });
     }
     setIsLoading(false);
   }, []);
